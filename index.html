@@ -5,7 +5,9 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="initial-scale=1, maximum-scale=1,user-scalable=no"/>
   <link rel="icon" type="image/png" href="./favicon.png">
-  <title>Leaflet Storymaps with Google Sheets Template</title>
+  <title>Man’s Search for Meaning: A Story Map by David Gillman</title>
+  <meta name="description" content="A story map of Viktor E. Frankl’s Man’s Search for Meaning: the places where the book happens and what they symbolize.">
+  <meta name="author" content="David Gillman">
 
   <!-- Load Leaflet CSS and JS-->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -55,10 +57,20 @@
     var map = L.map('map', {
       center: [0, 0],
       zoom: 1,
+      maxZoom: 16, // the keyless Esri gray basemap stops at zoom 16
       scrollWheelZoom: false,
       zoomControl: false,
       tap: false
     });
+
+    // Place names drawn above the basemap and satellite overlays, below markers
+    map.createPane('labels');
+    map.getPane('labels').style.zIndex = 450;
+    map.getPane('labels').style.pointerEvents = 'none';
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      pane: 'labels',
+      maxZoom: 16
+    }).addTo(map);
   </script>
 
   <script type="text/javascript" src="google-doc-url.js"></script>
