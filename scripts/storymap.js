@@ -145,6 +145,7 @@ $(window).on('load', function() {
     var currentlyInFocus; // integer to specify each chapter is currently in focus
     var overlay;  // URL of the overlay for in-focus chapter
     var geoJsonOverlay;
+    var overlayRequestCount = 0; // ignore GeoJSON that arrives after the reader has moved on
 
     for (i in chapters) {
       var c = chapters[i];
@@ -321,6 +322,7 @@ $(window).on('load', function() {
           }
 
           var c = chapters[i];
+          var overlayRequest = ++overlayRequestCount;
 
           // Add chapter's overlay tiles if specified in options
           if (c['Overlay']) {
@@ -330,6 +332,7 @@ $(window).on('load', function() {
 
             if (url.split('.').pop() === 'geojson') {
               $.getJSON(url, function(geojson) {
+                if (overlayRequest !== overlayRequestCount) { return; }
                 overlay = L.geoJson(geojson, {
                   style: function(feature) {
                     return {
@@ -350,6 +353,7 @@ $(window).on('load', function() {
 
           if (c['GeoJSON Overlay']) {
             $.getJSON(c['GeoJSON Overlay'], function(geojson) {
+              if (overlayRequest !== overlayRequestCount) { return; }
 
               // Parse properties string into a JS object
               var props = {};
